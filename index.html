@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Wedding Invitation</title>
+  <meta name="description" content="You are invited to our wedding.">
+  <meta property="og:title" content="You are invited">
+  <meta property="og:description" content="Tap to open your wedding invitation.">
+  <meta name="theme-color" content="#06382c">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+
+  <noscript>
+    <style>#cover{display:none}body.locked{overflow:auto}</style>
+    <p class="notice">Please turn on JavaScript to view this invitation.</p>
+  </noscript>
+  <p class="notice" id="configError" hidden>
+    config.js mein koi ghalti hai. Check karein ke quotes " " aur commas , sahi hain.
+  </p>
+
+  <!-- 1. COVER -->
+  <div id="cover">
+    <p class="cover-top">You are invited</p>
+    <div class="envelope">
+      <div class="env-back"></div>
+      <div class="env-card">
+        <span class="env-card-small">The wedding of</span>
+        <span class="env-card-names script"><span data-field="bride"></span> <i>&amp;</i> <span data-field="groom"></span></span>
+      </div>
+      <div class="env-front"></div>
+      <div class="env-flap"></div>
+      <button type="button" class="seal" id="openBtn" aria-label="Open the invitation">
+        <span class="seal-half left"></span>
+        <span class="seal-half right"></span>
+        <span class="seal-mono" id="monogram"></span>
+      </button>
+    </div>
+    <p class="cover-hint">Tap the seal to open</p>
+  </div>
+
+  <button type="button" id="musicBtn" hidden aria-pressed="false" aria-label="Turn music on">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <circle cx="6" cy="18" r="3" fill="currentColor"/>
+      <circle cx="17" cy="16" r="3" fill="currentColor"/>
+      <line class="slash" x1="3" y1="3" x2="21" y2="21" stroke="currentColor" stroke-width="1.8"/>
+    </svg>
+  </button>
+
+  <main id="main">
+
+    <!-- 2. BISMILLAH + NAMES -->
+    <section id="names" class="pattern-light">
+      <div class="frame reveal">
+        <svg class="arch-top" viewBox="0 0 320 150" aria-hidden="true">
+          <path class="arch-fill" d="M1 150C1 80 40 60 90 45C125 34 150 22 160 2C170 22 195 34 230 45C280 60 319 80 319 150"/>
+          <path class="arch-inner" d="M11 150C11 88 46 69 94 54C127 44 150 33 160 17C170 33 193 44 226 54C274 69 309 88 309 150"/>
+        </svg>
+        <div class="frame-body">
+          <p class="bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+          <p class="meaning">In the name of Allah, the Most Gracious, the Most Merciful</p>
+          <div class="divider"><span></span></div>
+          <p class="lead">With the blessings of Allah and our families, we joyfully invite you to the wedding of</p>
+          <h1 class="couple script">
+            <span class="name" data-field="bride"></span>
+            <span class="parents" data-field="brideParents"></span>
+            <span class="amp">&amp;</span>
+            <span class="name" data-field="groom"></span>
+            <span class="parents" data-field="groomParents"></span>
+          </h1>
+        </div>
+      </div>
+      <p class="scroll-cue" aria-hidden="true">Scroll</p>
+    </section>
+
+    <!-- 3. NIKAH: calm, mosque arch, lanterns -->
+    <section id="nikah" class="event" data-event="nikah">
+      <div class="lanterns" id="lanterns" aria-hidden="true"></div>
+      <header class="reveal">
+        <p class="kicker">The sacred bond</p>
+        <h2>Nikah</h2>
+      </header>
+      <div class="mosque reveal">
+        <svg viewBox="0 0 360 190" aria-hidden="true">
+          <g class="mosque-lines">
+            <path d="M30 188V55M52 188V55M30 55h22M26 80h30M41 55c-12-10-9-20 0-30c9 10 12 20 0 30M41 25V12"/>
+            <path d="M308 188V55M330 188V55M308 55h22M304 80h30M319 55c-12-10-9-20 0-30c9 10 12 20 0 30M319 25V12"/>
+            <path d="M95 140C60 90 110 55 160 45C172 40 178 34 180 24C182 34 188 40 200 45C250 55 300 90 265 140ZM180 24V6"/>
+            <path d="M75 188V140H285V188M2 188H358"/>
+            <path d="M157 188V172C157 160 170 156 180 147C190 156 203 160 203 172V188M100 188v-18c0-8 9-12 14-17c5 5 14 9 14 17v18M232 188v-18c0-8 9-12 14-17c5 5 14 9 14 17v18"/>
+          </g>
+        </svg>
+        <div class="details">
+          <p class="date" data-date></p>
+          <p class="time" data-time></p>
+          <div class="divider"><span></span></div>
+          <p class="venue" data-venue></p>
+          <p class="area" data-area></p>
+          <a class="btn" data-map target="_blank" rel="noopener">Open in Google Maps</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. BARAAT: festive, rose petals, date ticket -->
+    <section id="baraat" class="event" data-event="baraat">
+      <canvas id="petals" aria-hidden="true"></canvas>
+      <div class="garland" id="garland" aria-hidden="true"></div>
+      <header class="reveal pop">
+        <p class="kicker">The joyous procession</p>
+        <h2>Baraat</h2>
+      </header>
+      <div class="date-row reveal from-left">
+        <span data-weekday></span>
+        <span class="diamond"><b data-day></b></span>
+        <span data-month></span>
+      </div>
+      <p class="time reveal from-right" data-time></p>
+      <div class="scallop reveal pop">
+        <p class="venue" data-venue></p>
+        <p class="area" data-area></p>
+        <a class="btn" data-map target="_blank" rel="noopener">Open in Google Maps</a>
+      </div>
+    </section>
+
+    <!-- 5. WALIMA: night, fairy lights -->
+    <section id="walima" class="event" data-event="walima">
+      <div class="sky" id="stars" aria-hidden="true"></div>
+      <div class="fairy" id="fairy" aria-hidden="true"></div>
+      <div class="moon" aria-hidden="true"></div>
+      <header class="reveal glow-in">
+        <p class="kicker">An evening of celebration</p>
+        <h2>Walima</h2>
+      </header>
+      <ul class="timeline">
+        <li class="reveal"><small>When</small><strong data-date></strong><span data-time></span></li>
+        <li class="reveal"><small>Where</small><strong data-venue></strong><span data-area></span></li>
+      </ul>
+      <a class="btn reveal" data-map target="_blank" rel="noopener">Open in Google Maps</a>
+      <svg class="marquee-tent" viewBox="0 0 390 120" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+        <path d="M0 120V85L35 55Q55 45 60 25Q65 45 85 55L120 85L160 45Q190 32 195 5Q200 32 230 45L270 85L305 55Q325 45 330 25Q335 45 355 55L390 85V120Z"/>
+      </svg>
+    </section>
+
+    <!-- 6. COUNTDOWN -->
+    <section id="countdown" class="pattern-light">
+      <header class="reveal">
+        <p class="kicker">Counting every moment</p>
+        <h2>Until the Nikah</h2>
+      </header>
+      <div class="timer reveal" id="timer" role="timer">
+        <div><span class="medal"><b id="cdDays">0</b></span><small>Days</small></div>
+        <div><span class="medal"><b id="cdHours">0</b></span><small>Hours</small></div>
+        <div><span class="medal"><b id="cdMins">0</b></span><small>Minutes</small></div>
+        <div><span class="medal"><b id="cdSecs">0</b></span><small>Seconds</small></div>
+      </div>
+      <p class="arrived" id="arrived" hidden>Alhamdulillah, the blessed day is here!</p>
+    </section>
+
+    <!-- 7. CLOSING + RSVP -->
+    <section id="closing">
+      <div class="reveal">
+        <p class="dua" lang="ar" dir="rtl">بَارَكَ اللَّهُ لَكُمَا</p>
+        <p class="closing-text" data-field="closingMessage"></p>
+        <a class="btn gold" id="rsvp" target="_blank" rel="noopener">RSVP on WhatsApp</a>
+        <p class="sign script"><span data-field="bride"></span> &amp; <span data-field="groom"></span></p>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" role="status"></div>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
