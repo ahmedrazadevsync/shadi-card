@@ -93,12 +93,21 @@
   var audio = null;
   var opened = false;
   if (C.musicFile) {
+    var fallback = "music.wav";
     audio = new Audio();
     audio.loop = true;
     audio.preload = "auto";
     audio.volume = 0.5;
     audio.addEventListener("canplay", function () { if (opened) musicBtn.hidden = false; });
-    audio.addEventListener("error", function () { audio = null; musicBtn.hidden = true; });
+    audio.addEventListener("error", function () {
+      if (audio.getAttribute("src") !== fallback) {
+        audio.src = fallback;
+        if (opened) playMusic();
+        return;
+      }
+      audio = null;
+      musicBtn.hidden = true;
+    });
     audio.addEventListener("play", function () { setMusicState(true); });
     audio.addEventListener("pause", function () { setMusicState(false); });
     audio.src = C.musicFile;
@@ -145,6 +154,7 @@
       main.inert = false;
       if (audio && audio.readyState >= 2) musicBtn.hidden = false;
       startReveals();
+      confetti(window.innerWidth / 2, window.innerHeight * 0.35, 130);
     }, reduceMotion ? 0 : 2200);
   });
 
@@ -173,7 +183,7 @@
   /* ---------- Nikah: hanging lanterns ---------- */
   var lanternSvg =
     '<svg viewBox="0 0 34 58"><path d="M17 0v6M9 14q8-10 16 0z" fill="#c9a24d" stroke="#c9a24d"/>' +
-    '<path d="M9 14L3 27L9 45H25L31 27L25 14Z" fill="#06382c" stroke="#c9a24d" stroke-width="2"/>' +
+    '<path d="M9 14L3 27L9 45H25L31 27L25 14Z" fill="currentColor" stroke="#c9a24d" stroke-width="2"/>' +
     '<path class="flame" d="M17 19L10 28L13 40H21L24 28Z" fill="#ffd978"/>' +
     '<path d="M11 45h12l-3 6h-6zM17 51v7" fill="#c9a24d" stroke="#c9a24d"/></svg>';
 
@@ -181,6 +191,7 @@
     var lantern = document.createElement("div");
     lantern.className = "lantern";
     lantern.style.left = pos[0] + "%";
+    lantern.style.color = ["#e0245e", "#0f9d8a", "#7b4dff", "#f08a00"][i];
     lantern.style.transitionDelay = i * 0.18 + "s";
     lantern.innerHTML = '<div class="lantern-swing" style="animation-delay:-' + i * 1.3 + 's">' +
       '<i style="height:' + pos[1] + 'px"></i>' + lanternSvg + "</div>";
@@ -221,7 +232,7 @@
         var t = i / 9, u = 1 - t;
         var x = u * u * w[0][0] + 2 * u * t * w[1][0] + t * t * w[2][0];
         var y = u * u * w[0][1] + 2 * u * t * w[1][1] + t * t * w[2][1];
-        svg += '<circle class="bulb" cx="' + x + '" cy="' + (y + 4) + '" r="3.2" style="animation-delay:-' +
+        svg += '<circle class="bulb" fill="' + ["#ff5c8a", "#ffd54a", "#3ee6c4", "#a88bff", "#ff9a3c"][n % 5] + '" cx="' + x + '" cy="' + (y + 4) + '" r="3.2" style="animation-delay:-' +
           ((n++ * 0.37) % 1.8).toFixed(2) + 's"/>';
       }
     });
@@ -234,7 +245,7 @@
     if (reduceMotion || !canvas.getContext || !("IntersectionObserver" in window)) return;
     var ctx = canvas.getContext("2d");
     var w = 0, h = 0, frame = null, last = 0, list = [];
-    var colors = ["#e0405f", "#c22b4c", "#f07a8f", "#a81d3f"];
+    var colors = ["#ff4f7b", "#ffb400", "#ff8fab", "#ffe27a", "#ff7a2f"];
 
     function resize() {
       var ratio = Math.min(window.devicePixelRatio || 1, 2);
@@ -296,6 +307,159 @@
     }).observe($("#baraat"));
 
     window.addEventListener("resize", function () { if (frame) resize(); });
+  })();
+
+  /* ---------- Confetti ---------- */
+  var confettiColors = ["#ff4f7b", "#ffb400", "#14c7b3", "#8b5cf6", "#ff7a2f", "#ffe27a", "#3aa9ff"];
+  var pieces = [], confettiFrame = null;
+
+  function confetti(x, y, count) {
+    if (reduceMotion) return;
+    var canvas = $("#confetti");
+    var ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    for (var i = 0; i < count; i++) {
+      var angle = Math.random() * Math.PI * 2, speed = 2 + Math.random() * 7;
+      pieces.push({
+        x: x, y: y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 5,
+        size: 5 + Math.random() * 6, turn: Math.random() * 6, life: 70 + Math.random() * 50,
+        color: confettiColors[i % confettiColors.length]
+      });
+    }
+    if (confettiFrame) return;
+    (function step() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      pieces = pieces.filter(function (p) { return p.life > 0 && p.y < canvas.height + 20; });
+      pieces.forEach(function (p) {
+        p.vy += 0.18; p.vx *= 0.98; p.vy *= 0.99;
+        p.x += p.vx; p.y += p.vy; p.turn += 0.2; p.life--;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.turn);
+        ctx.globalAlpha = Math.min(1, p.life / 30);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2 * Math.abs(Math.cos(p.turn)) + 2);
+        ctx.restore();
+      });
+      confettiFrame = pieces.length ? requestAnimationFrame(step) : null;
+    })();
+  }
+
+  /* ---------- Scratch stickers over the event dates ---------- */
+  var foils = {
+    nikah: ["#0fb5a2", "#7ee0c3", "#f6d365", "#12998e"],
+    baraat: ["#ff3d77", "#ff9a3c", "#ffd54a", "#e0245e"],
+    walima: ["#7b4dff", "#d65db1", "#ffc75f", "#4b6cff"]
+  };
+
+  $$(".scratch").forEach(function (box) {
+    var canvas = $("canvas", box);
+    var ctx = canvas.getContext("2d");
+    var colors = foils[box.closest("section").id];
+    var down = false, done = false, lastPoint = null, width = 0, height = 0;
+
+    function paint() {
+      /* offsetWidth ignores the scale animation on the parent */
+      if (done || !canvas.offsetWidth) return;
+      if (canvas.offsetWidth === width && canvas.offsetHeight === height) return;
+      width = canvas.offsetWidth;
+      height = canvas.offsetHeight;
+      canvas.width = width * 2;
+      canvas.height = height * 2;
+      ctx.setTransform(2, 0, 0, 2, 0, 0);
+      var g = ctx.createLinearGradient(0, 0, width, height);
+      colors.forEach(function (c, i) { g.addColorStop(i / (colors.length - 1), c); });
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, width, height);
+      for (var i = 0; i < 90; i++) {
+        ctx.fillStyle = "rgba(255,255,255," + (0.2 + Math.random() * 0.5) + ")";
+        ctx.beginPath();
+        ctx.arc(Math.random() * width, Math.random() * height, Math.random() * 2.2, 0, 7);
+        ctx.fill();
+      }
+      ctx.setLineDash([7, 5]);
+      ctx.strokeStyle = "#fff";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(8, 8, width - 16, height - 16);
+      ctx.setLineDash([]);
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#fff";
+      ctx.shadowColor = "rgba(0,0,0,.45)";
+      ctx.shadowBlur = 6;
+      ctx.font = "700 23px Georgia, serif";
+      ctx.fillText("\u2728 Scratch here \u2728", width / 2, height / 2 + 2);
+      ctx.font = "italic 15px Georgia, serif";
+      ctx.fillText("to reveal the date", width / 2, height / 2 + 26);
+      ctx.shadowBlur = 0;
+      box.classList.add("ready");
+    }
+
+    function reveal() {
+      if (done) return;
+      done = true;
+      box.classList.add("revealed");
+      canvas.tabIndex = -1;
+      var r = box.getBoundingClientRect();
+      confetti(r.left + r.width / 2, r.top + r.height / 2, 90);
+      if (navigator.vibrate) navigator.vibrate(40);
+    }
+
+    function pointOf(e) {
+      var r = canvas.getBoundingClientRect();
+      return { x: (e.clientX - r.left) * width / r.width, y: (e.clientY - r.top) * height / r.height };
+    }
+
+    function scratchTo(e) {
+      var p = pointOf(e);
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.lineWidth = 38;
+      ctx.lineCap = ctx.lineJoin = "round";
+      ctx.beginPath();
+      ctx.moveTo(lastPoint.x, lastPoint.y);
+      ctx.lineTo(p.x + 0.1, p.y);
+      ctx.stroke();
+      lastPoint = p;
+    }
+
+    function scratchedEnough() {
+      var data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      var clear = 0, total = 0;
+      for (var i = 3; i < data.length; i += 64) { total++; if (data[i] < 60) clear++; }
+      return clear / total > 0.4;
+    }
+
+    canvas.addEventListener("pointerdown", function (e) {
+      down = true;
+      canvas.setPointerCapture(e.pointerId);
+      lastPoint = pointOf(e);
+      scratchTo(e);
+    });
+    canvas.addEventListener("pointermove", function (e) { if (down && !done) scratchTo(e); });
+    ["pointerup", "pointercancel"].forEach(function (name) {
+      canvas.addEventListener(name, function () {
+        down = false;
+        if (!done && scratchedEnough()) reveal();
+      });
+    });
+    canvas.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); reveal(); }
+    });
+
+    paint();
+    window.addEventListener("resize", paint);
+  });
+
+  /* ---------- Flowers on the names page ---------- */
+  (function blooms() {
+    var spots = [["-34px", "-30px", 130, "#ff5c8a"], ["58px", "-38px", 76, "#ffb400"], ["-30px", "70px", 70, "#14b8a6"],
+      ["calc(100% - 96px)", "calc(100% - 100px)", 130, "#8b5cf6"], ["calc(100% - 140px)", "calc(100% - 44px)", 76, "#ff7a2f"],
+      ["calc(100% - 44px)", "calc(100% - 160px)", 70, "#ff5c8a"]];
+    spots.forEach(function (s, i) {
+      var svg = '<svg viewBox="-50 -50 100 100" style="left:' + s[0] + ";top:" + s[1] + ";width:" + s[2] + 'px;animation-delay:-' + i * 3 + 's">';
+      for (var a = 0; a < 360; a += 45) svg += '<ellipse cx="0" cy="-27" rx="13" ry="22" fill="' + s[3] + '" opacity=".75" transform="rotate(' + a + ')"/>';
+      $("#blooms").insertAdjacentHTML("beforeend", svg + '<circle r="13" fill="#ffd54a"/><circle r="6" fill="#c9771a"/></svg>');
+    });
   })();
 
   /* ---------- Countdown (Pakistan time, UTC+5) ---------- */

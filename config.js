@@ -58,7 +58,7 @@ window.CONFIG = {
   closingMessage: "Your presence and duas will make our joy complete. We look forward to celebrating with you.",
 
   // ---------- MUSIC (optional) ----------
-  // "music.wav" card ki apni dhun hai. Apna gaana lagana ho to file isi folder
-  // mein rakhein aur neeche uska naam likhein, misaal "music.mp3".
-  musicFile: "music.wav"
+  // Asli gaana: apni mp3 file is folder mein "music.mp3" naam se rakh dein, bas.
+  // File na ho to card ki apni dhun (music.wav) bajti hai.
+  musicFile: "music.mp3"
 };

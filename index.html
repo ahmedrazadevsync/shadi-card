@@ -56,6 +56,7 @@
 
     <!-- 2. BISMILLAH + NAMES -->
     <section id="names" class="pattern-light">
+      <div class="blooms" id="blooms" aria-hidden="true"></div>
       <div class="frame reveal">
         <svg class="arch-top" viewBox="0 0 320 150" aria-hidden="true">
           <path class="arch-fill" d="M1 150C1 80 40 60 90 45C125 34 150 22 160 2C170 22 195 34 230 45C280 60 319 80 319 150"/>
@@ -96,8 +97,13 @@
           </g>
         </svg>
         <div class="details">
-          <p class="date" data-date></p>
-          <p class="time" data-time></p>
+          <div class="scratch s-nikah">
+            <div class="scratch-under">
+              <p class="date" data-date></p>
+              <p class="time" data-time></p>
+            </div>
+            <canvas tabindex="0" role="button" aria-label="Scratch, or press Enter, to reveal the Nikah date"></canvas>
+          </div>
           <div class="divider"><span></span></div>
           <p class="venue" data-venue></p>
           <p class="area" data-area></p>
@@ -114,12 +120,17 @@
         <p class="kicker">The joyous procession</p>
         <h2>Baraat</h2>
       </header>
-      <div class="date-row reveal from-left">
-        <span data-weekday></span>
-        <span class="diamond"><b data-day></b></span>
-        <span data-month></span>
+      <div class="scratch s-baraat reveal pop">
+        <div class="scratch-under">
+          <div class="date-row">
+            <span data-weekday></span>
+            <span class="diamond"><b data-day></b></span>
+            <span data-month></span>
+          </div>
+          <p class="time" data-time></p>
+        </div>
+        <canvas tabindex="0" role="button" aria-label="Scratch, or press Enter, to reveal the Baraat date"></canvas>
       </div>
-      <p class="time reveal from-right" data-time></p>
       <div class="scallop reveal pop">
         <p class="venue" data-venue></p>
         <p class="area" data-area></p>
@@ -137,7 +148,10 @@
         <h2>Walima</h2>
       </header>
       <ul class="timeline">
-        <li class="reveal"><small>When</small><strong data-date></strong><span data-time></span></li>
+        <li class="reveal scratch s-walima">
+          <div class="scratch-under"><small>When</small><strong data-date></strong><span data-time></span></div>
+          <canvas tabindex="0" role="button" aria-label="Scratch, or press Enter, to reveal the Walima date"></canvas>
+        </li>
         <li class="reveal"><small>Where</small><strong data-venue></strong><span data-area></span></li>
       </ul>
       <a class="btn reveal" data-map target="_blank" rel="noopener">Open in Google Maps</a>
@@ -172,6 +186,7 @@
     </section>
   </main>
 
+  <canvas id="confetti" aria-hidden="true"></canvas>
   <div id="toast" role="status"></div>
 
   <script src="config.js"></script>
